@@ -94,7 +94,7 @@ body.holding :is(#top,#ft){opacity:.25;transition:opacity .2s}
 <body>
 <canvas id="c" aria-label="捏捏樂檯面，按住來捏"></canvas>
 <div id="ring" hidden></div>
-<header id="top"><div><h1 id="nm">粉方糖</h1><div id="fl" role="group" aria-label="口味" hidden></div></div>
+<header id="top"><div><h1 id="nm">藍冰沙</h1><div id="fl" role="group" aria-label="口味" hidden></div></div>
 <button id="snd" aria-label="開關聲音"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wav" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/></svg></button></header>
 <p id="tip" class="off" role="status"></p>
 <footer id="ft"><button id="shelf">收藏</button><div id="mid"><button id="fresh" hidden>再來一個</button><button id="back" hidden>回到剛才那個</button></div><button id="bag">盲袋<span id="bn"></span></button></footer>
@@ -161,7 +161,7 @@ const TOOLS=[
 {id:'heel',n:'高跟鞋',sk:[['紅漆皮','#c1121f',1],['黑漆皮','#17141a',1],['水晶','#dff3ff',6],['銀色','#d9dce4',3]]},
 {id:'ballet',n:'足尖鞋',sk:[['粉緞','#f8c0c4',2],['黑緞','#29242c',2],['紅緞','#b80f26',2]]},
 {id:'paw',n:'貓爪',sk:[['橘貓','#e8954a',4],['奶白','#f6eee4',4],['黑貓','#2b2730',4]]}];
-let sv={v:2,own:{berry:1,slush:1,sugar:1,grape:1},cur:'sugar',tool:'none',skin:{},bags:1,meter:0,pity:0,total:0,mute:0,vari:{}};
+let sv={v:2,own:{berry:1,slush:1,sugar:1,grape:1},cur:'slush',tool:'none',skin:{},bags:1,meter:0,pity:0,total:0,mute:0,vari:{}};
 let returning=false;/* 之前玩過的人才把畫面切到新到的甜點；第一次打開的人照舊停在有「早安」的提拉米蘇 */
 try{const o=JSON.parse(localStorage.getItem('nienie1'));if(o&&o.own){returning=true;sv={...sv,...o};if(o.v!==2){sv.v=2;sv.tool='none'}}}catch(e){}
 /* 道具鈕拿掉了：舊存檔選著道具的回到空手，道具的資料先留著 */sv.tool='none';sv.vari=sv.vari||{};
@@ -1991,7 +1991,7 @@ const loop=n=>{raf=requestAnimationFrame(loop);const dt=min(.034,max(.004,(n-las
 /* ---------- 開始 ---------- */
 size();
 /* 新甜點直接放進圖鑑（只送一次），打開就看得到 */
-const gift=!sv.gift2;if(gift){sv.gift2=1;for(const id of['tira','mint'])if(!sv.own[id])sv.own[id]=1;sv.cur=returning?'tira':'sugar';sv.tool='none';save()}
+const gift=!sv.gift2;if(gift){sv.gift2=1;for(const id of['tira','mint'])if(!sv.own[id])sv.own[id]=1;sv.cur=returning?'tira':'slush';sv.tool='none';save()}
 const gift3=!sv.gift3;if(gift3){sv.gift3=1;if(!sv.own.cherry)sv.own.cherry=1;if(returning){sv.cur='cherry';sv.tool='none'}save()}
 /* 藍寶石果凍的擠花網格、擺件上色和矮玻璃碟 */
 /* 擠花：一條路徑、一個粗細、星形花嘴。
